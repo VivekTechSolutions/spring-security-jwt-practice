@@ -22,4 +22,8 @@ public class UserService {
         user.setPassword(encodedPassword);
         return userRepository.save(user);
     }
+    
+    public User findByUsername(String username) {
+        return userRepository.findByUsername(username).orElse(null);
+    }
 }
