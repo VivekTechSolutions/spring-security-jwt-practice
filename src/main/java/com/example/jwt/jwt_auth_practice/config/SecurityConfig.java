@@ -12,19 +12,21 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+
         http
-            .csrf(csrf -> csrf.disable())
+            .csrf(csrf -> csrf.disable()) // disable CSRF for Postman/testing
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/register").permitAll()  // allow /register
-                .anyRequest().authenticated()
+                .requestMatchers("/register", "/login").permitAll() // allow register & login
+                .anyRequest().authenticated()                        // protect other endpoints later
             )
-            .httpBasic(httpBasic -> httpBasic.disable())
-            .formLogin(form -> form.disable());
+            .httpBasic(httpBasic -> httpBasic.disable())  // disable basic auth
+            .formLogin(form -> form.disable());           // disable default form login
+
         return http.build();
     }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
+        return new BCryptPasswordEncoder();  // used to encrypt passwords
     }
 }
